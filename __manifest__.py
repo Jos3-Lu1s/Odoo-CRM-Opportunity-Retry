@@ -28,7 +28,9 @@
 
     # always loaded
     "data": [
-        "views/res_config_settings_views.xml"
+        "security/ir.model.access.csv",
+        "views/res_config_settings_views.xml",
+        "wizards/crm_lead_retry_wizard.xml"
     ],
 
     "license": "LGPL-3",

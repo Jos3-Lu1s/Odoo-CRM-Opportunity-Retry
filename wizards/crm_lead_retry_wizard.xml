@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- View crm.lead.retry.wizard form -->
+    <record id="view_crm_lead_retry_wizard_form" model="ir.ui.view">
+        <field name="name">view.crm.lead.retry.wizard.form</field>
+        <field name="model">crm.lead.retry.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Retry Opportunities">
+                <group>
+                    <field name="operation_mode" widget="radio" />
+                </group>
+                <group invisible="operation_mode != 'export'">
+                    <field name="start_date" placeholder="MM/DD/YYYY" />
+                    <field name="end_date" placeholder="MM/DD/YYYY" />
+                </group>
+                <group invisible="operation_mode != 'import'">
+                    <field name="file" widget="binary" />
+                </group>
+                <footer>
+                    <button name="action_generate" string="Generate" type="object" class="oe_highlight" />
+                    <button string="Cancel" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+    <!-- Action crm.lead.retry.wizard -->
+    <record id="action_crm_lead_retry_wizard" model="ir.actions.act_window">
+        <field name="name">Retry Opportunities</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">crm.lead.retry.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="binding_model_id" ref="crm.model_crm_lead" />
+        <field name="target">new</field>
+    </record>
+</odoo>
