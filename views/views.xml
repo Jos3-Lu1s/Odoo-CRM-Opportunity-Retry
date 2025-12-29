@@ -1,0 +1,60 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+<!--
+    <record model="ir.ui.view" id="crm_opportunity_retry.list">
+      <field name="name">crm_opportunity_retry list</field>
+      <field name="model">crm_opportunity_retry.crm_opportunity_retry</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="name"/>
+          <field name="value"/>
+          <field name="value2"/>
+        </list>
+      </field>
+    </record>
+-->
+
+    <!-- actions opening views on models -->
+<!--
+    <record model="ir.actions.act_window" id="crm_opportunity_retry.action_window">
+      <field name="name">crm_opportunity_retry window</field>
+      <field name="res_model">crm_opportunity_retry.crm_opportunity_retry</field>
+      <field name="view_mode">list,form</field>
+    </record>
+-->
+
+    <!-- server action to the one above -->
+<!--
+    <record model="ir.actions.server" id="crm_opportunity_retry.action_server">
+      <field name="name">crm_opportunity_retry server</field>
+      <field name="model_id" ref="model_crm_opportunity_retry_crm_opportunity_retry"/>
+      <field name="state">code</field>
+      <field name="code">
+        action = {
+          "type": "ir.actions.act_window",
+          "view_mode": "list,form",
+          "res_model": model._name,
+        }
+      </field>
+    </record>
+-->
+
+    <!-- Top menu item -->
+<!--
+    <menuitem name="crm_opportunity_retry" id="crm_opportunity_retry.menu_root"/>
+-->
+    <!-- menu categories -->
+<!--
+    <menuitem name="Menu 1" id="crm_opportunity_retry.menu_1" parent="crm_opportunity_retry.menu_root"/>
+    <menuitem name="Menu 2" id="crm_opportunity_retry.menu_2" parent="crm_opportunity_retry.menu_root"/>
+-->
+    <!-- actions -->
+<!--
+    <menuitem name="List" id="crm_opportunity_retry.menu_1_list" parent="crm_opportunity_retry.menu_1"
+              action="crm_opportunity_retry.action_window"/>
+    <menuitem name="Server to list" id="crm_opportunity_retry" parent="crm_opportunity_retry.menu_2"
+              action="crm_opportunity_retry.action_server"/>
+-->
+  </data>
+</odoo>
