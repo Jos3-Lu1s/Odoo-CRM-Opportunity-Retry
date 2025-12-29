@@ -30,8 +30,15 @@
     "data": [
         "security/ir.model.access.csv",
         "views/res_config_settings_views.xml",
+        "views/crm_lead_views_js_class_inherit.xml",
         "wizards/crm_lead_retry_wizard.xml"
     ],
+
+    'assets':{
+        'web.assets_backend':[
+            'crm_opportunity_retry/static/src/**/*',
+        ],
+    },
 
     "license": "LGPL-3",
     'installable': True,

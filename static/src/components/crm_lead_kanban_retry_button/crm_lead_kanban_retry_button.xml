@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Agrega un botón personalizado llamado “Reintentar” en la barra de botones de la vista kanban de crm.lead. -->
+<!-- Template heredado ubicado en: addons\web\static\src\views\kanban\kanban_controller.xml -->
+<templates xml:space="preserve">
+    <t t-name="crm_opportunity_retry.KanbanView.RetryButton" t-inherit="web.KanbanView.Buttons">
+        <xpath expr="//div[hasclass('o_cp_buttons')]" position="inside">
+            <button type='button' class='btn btn-secondary' t-on-click='onClickRetry'>
+                Retry
+            </button>
+        </xpath>
+    </t>
+</templates>
