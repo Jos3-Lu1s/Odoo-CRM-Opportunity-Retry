@@ -1,11 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!-- Hereda las vistas tipo lista y kanban de oportunidades y agrega un JS personalizado-->
+    <!-- La vista heredada se encuentra en: addons\crm\views\crm_lead_views.xml-->
+    <record id="crm_opportunity_retry_list_view_inherit" model="ir.ui.view">
+        <field name="name">crm.opportunity.retry.list.view.inherit</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_tree_view_oppor" />
+        <field name="arch" type="xml">
+            <xpath position="attributes" expr="//list">
+                <attribute name="js_class">crm_lead_list_retry</attribute>
+            </xpath>
+        </field>
+    </record>
+
     <record id="crm_opportunity_retry_kanban_view_inherit" model="ir.ui.view">
         <field name="name">crm.opportunity.retry.kanban.view.inherit</field>
         <field name="model">crm.lead</field>
-        <field name="inherit_id" ref="crm.crm_case_kanban_view_leads"/>
+        <field name="inherit_id" ref="crm.crm_case_kanban_view_leads" />
         <field name="arch" type="xml">
-            <xpath expr="//kanban" position="attributes">
+            <xpath position="attributes" expr="//kanban">
                 <attribute name="js_class">crm_lead_kanban_retry</attribute>
             </xpath>
         </field>
