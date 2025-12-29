@@ -27,8 +27,8 @@
     'depends': ['base','crm'],
 
     # always loaded
-    'data': [
-
+    "data": [
+        "views/res_config_settings_views.xml"
     ],
 
     "license": "LGPL-3",

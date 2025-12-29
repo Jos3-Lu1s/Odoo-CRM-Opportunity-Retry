@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<!-- Hereda la vista de configuración del CRM y agrega opciones para reintentos de oportunidades -->
+<!-- La vista original se encuentra en: addons\crm\views\res_config_settings_views.xml -->
+    <record id="crm_opportunity_retry_res_config_settings_view" model="ir.ui.view">
+        <field name="name">crm.opportunity.retry.res.config.settings</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="crm.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+        <!-- Agrega un bloque de configuración para definir etapas de oportunidad perdida y de reintento -->
+            <xpath expr="//app[@name='crm']/block[last()]" position="after">
+                <block title="CRM Retry Configuration">
+                    <setting help="Select the stage that represents a lost opportunity.">
+                        <field name="crm_lost_stage_id"/>
+                    </setting>
+                    <setting help="Select the retry stage for opportunities.">
+                        <field name="crm_retry_stage_id"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>
