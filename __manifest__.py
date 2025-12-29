@@ -1,34 +1,39 @@
 # -*- coding: utf-8 -*-
 {
-    'name': "crm_opportunity_retry",
+    'name': "CRM Opportunity Retry",
 
-    'summary': "Short (1 phrase/line) summary of the module's purpose",
+    'summary': "Retry and recover lost CRM opportunities",
 
-    'description': """
-Long description of module's purpose
+    "description": """
+    
+    This module allows users to recover lost CRM opportunities by retrying them
+    through the import of an Excel file.
+
+    A new opportunity is created based on a lost one, keeping the original record
+    intact and moving the new opportunity to the appropriate sales stage.
     """,
 
-    'author': "My Company",
-    'website': "https://www.yourcompany.com",
+
+    'author': "Jose Luis Bautista",
+    'website': "https://github.com/Jos3-Lu1s",
 
     # Categories can be used to filter modules in modules listing
     # Check https://github.com/odoo/odoo/blob/15.0/odoo/addons/base/data/ir_module_category_data.xml
     # for the full list
-    'category': 'Uncategorized',
+    'category': 'Sales/CRM',
     'version': '0.1',
 
     # any module necessary for this one to work correctly
-    'depends': ['base'],
+    'depends': ['base','crm'],
 
     # always loaded
     'data': [
-        # 'security/ir.model.access.csv',
-        'views/views.xml',
-        'views/templates.xml',
+
     ],
-    # only loaded in demonstration mode
-    'demo': [
-        'demo/demo.xml',
-    ],
+
+    "license": "LGPL-3",
+    'installable': True,
+    'application': False,
+    'auto_install': False,
 }
 
